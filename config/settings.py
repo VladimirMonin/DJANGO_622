@@ -13,6 +13,12 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
+# __file__ - содержит ПОЛНЫЙ путь до текущего файла (settings.py)
+# C:\PY\ПРИМЕРЫ КОДА\DJANGO_622\config\settings.py
+# .resolve() - делает Path абсолютным путем (полный путь до файла
+# .parent - возвращает родительскую директорию (config)
+# .parent - возвращает СЛЕДУЮЩУЮ родительскую директорию (DJANGO_622)
+# Таким образом BASE_DIR автоматически обсчитывает путь до КОРНЯ вашего проекта и хранит его в ЕКЗЕМПЛЯРЕ Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -37,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'blog',
 ]
 
 MIDDLEWARE = [
@@ -71,6 +78,12 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+# BASE_DIR - путь до корня экземпляр Path
+# BASE_DIR / 'db.sqlite3 СОЗДАЕТСЯ НОВЫЙ ПУТЬ до файла db.sqlite3 в корне проекта
+# У меня это будет C:\PY\ПРИМЕРЫ КОДА\DJANGO_622\db.sqlite3
+# Допустим база данных будет в ПОДПАПКЕ 
+# BASE_DIR / 'ПОДПАПКА' / 'db.sqlite3'
+
 
 DATABASES = {
     'default': {
