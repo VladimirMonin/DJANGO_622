@@ -3,4 +3,6 @@ from django.http import HttpResponse
 
 
 def hello(request):
-    return HttpResponse("<h1>Привет Django!!!</h1>")
+    message = "Привет, шаблонизатор!"
+    context = {'message': message}
+    return render(request, 'blog/index.html', context)
