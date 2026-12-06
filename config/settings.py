@@ -11,6 +11,10 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import environ
+
+
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 # __file__ - содержит ПОЛНЫЙ путь до текущего файла (settings.py)
@@ -21,12 +25,19 @@ from pathlib import Path
 # Таким образом BASE_DIR автоматически обсчитывает путь до КОРНЯ вашего проекта и хранит его в ЕКЗЕМПЛЯРЕ Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+env = environ.Env(
+    DEBUG=(bool, False)
+)
+
+environ.Env.read_env(BASE_DIR / '.env')
+
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-pg&@sg8$37%hs#=0jvxv$z@rf1=&vw7z-kpj_&d23&4enu5awt'
+SECRET_KEY = env('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
