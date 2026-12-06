@@ -3,4 +3,4 @@ from django.http import HttpResponse
 
 
 def hello(request):
-    return HttpResponse("Привет Django!!!")
+    return HttpResponse("<h1>Привет Django!!!</h1>")
