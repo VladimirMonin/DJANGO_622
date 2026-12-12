@@ -21,6 +21,7 @@ VIEWS = 66
 RATING = 5
 IS_PUBLISHED = True
 TAGS = ["django", "python", "web"]
+AUTHOR = {"name": "Рик Санчес", "role": "Главный редактор"}
 
 post = Post(title=TITLE, views=VIEWS, rating=RATING, is_published=IS_PUBLISHED, tags=TAGS)
 
@@ -33,5 +34,6 @@ def hello(request):
         "rating": RATING,
         "is_published": IS_PUBLISHED,
         "tags": TAGS,
+        "author": AUTHOR,
     }
     return render(request, "blog/index.html", context)
