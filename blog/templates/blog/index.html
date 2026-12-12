@@ -1,1 +1,20 @@
-<h1>{{ message }}</h1>
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>Заголовок: {{ title }}</h1>
+        <p>Просмотры: {{ views }}</p>
+        <p>Рейтинг: {{ rating }}</p>
+        <p>Опубликовано: {{ is_published }}</p>
+        <p>Теги: {{ tags }}</p>
+        <p>Первый тег: {{ tags.0 }}</p>
+        <p>Теги как строка: {{ tags|join:", " }}</p>
+        <h2>Экземпляр класса Пост</h2>
+        <p>Заголовок: {{ post_class.title }}</p>
+        <p>Вызов метода: {{ post_class.short_info }}</p>
+    </body>
+</html>

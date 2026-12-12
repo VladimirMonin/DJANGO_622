@@ -1,8 +1,37 @@
+from django import views
 from django.shortcuts import render
 from django.http import HttpResponse
+from dataclasses import dataclass
+
+
+@dataclass
+class Post:
+    title: str
+    views: int
+    rating: int
+    is_published: bool
+    tags: list[str] = None
+
+    def short_info(self):
+        return f"Заголовок: {self.title}, просмотры: {self.views}"
+
+
+TITLE = "Первый пост"
+VIEWS = 66
+RATING = 5
+IS_PUBLISHED = True
+TAGS = ["django", "python", "web"]
+
+post = Post(title=TITLE, views=VIEWS, rating=RATING, is_published=IS_PUBLISHED, tags=TAGS)
 
 
 def hello(request):
-    message = "Привет, шаблонизатор!"
-    context = {"message": message}
+    context = {
+        "post_class": post,
+        "title": TITLE,
+        "views": VIEWS,
+        "rating": RATING,
+        "is_published": IS_PUBLISHED,
+        "tags": TAGS,
+    }
     return render(request, "blog/index.html", context)
