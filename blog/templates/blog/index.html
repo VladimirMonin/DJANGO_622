@@ -40,5 +40,21 @@
         {% else %}
             <p class="grey_text">Пост не опубликован статус: {{ is_published }}</p>
         {% endif %}
+        <h2>Оценка</h2>
+        <p>Баллы: {{ mark }}</p>
+        <p>Через систему ветвлений покажем "грейд":</p>
+        {% if mark >= 90 %}
+            <p>Оценка: {{ grade.90 }}</p>
+        {% elif mark >= 80 %}
+            <p>Оценка: {{ grade.80 }}</p>
+        {% elif mark >= 70 %}
+            <p>Оценка: {{ grade.70 }}</p>
+        {% elif mark >= 50 %}
+            <p>Оценка: {{ grade.50 }}</p>
+        {% elif mark >= 0 %}
+            <p>Оценка: {{ grade.0 }}</p>
+        {% else %}
+            <p>Оценка: неопознана</p>
+        {% endif %}
     </body>
 </html>

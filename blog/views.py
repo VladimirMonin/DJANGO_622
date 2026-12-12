@@ -19,11 +19,23 @@ class Post:
 TITLE = "Первый пост"
 VIEWS = 66
 RATING = 5
-IS_PUBLISHED = True
+IS_PUBLISHED = False
 TAGS = ["django", "python", "web"]
 AUTHOR = {"name": "Рик Санчес", "role": "Главный редактор"}
 
-post = Post(title=TITLE, views=VIEWS, rating=RATING, is_published=IS_PUBLISHED, tags=TAGS)
+post = Post(
+    title=TITLE, views=VIEWS, rating=RATING, is_published=IS_PUBLISHED, tags=TAGS
+)
+
+MARK = 92
+
+GRADE = {
+    "90": "Отлично",
+    "80": "Хорошо",
+    "70": "Удовлетворительно",
+    "50": "Плохо",
+    "0": "Очень плохо",
+}
 
 
 def hello(request):
@@ -35,5 +47,7 @@ def hello(request):
         "is_published": IS_PUBLISHED,
         "tags": TAGS,
         "author": AUTHOR,
+        "mark": MARK,
+        "grade": GRADE,
     }
     return render(request, "blog/index.html", context)
