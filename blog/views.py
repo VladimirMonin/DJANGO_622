@@ -19,7 +19,7 @@ class Post:
 TITLE = "Первый пост"
 VIEWS = 66
 RATING = 5
-IS_PUBLISHED = False
+IS_PUBLISHED = True
 TAGS = ["django", "python", "web"]
 AUTHOR = {"name": "Рик Санчес", "role": "Главный редактор"}
 

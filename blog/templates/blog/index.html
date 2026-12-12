@@ -4,6 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Document</title>
+        <style>
+            .green_text {
+                color: green;
+            }
+            .grey_text {
+                color: grey;
+            }
+            .bold_text {
+                font-weight: bold;
+            }
+        </style>
     </head>
     <body>
         <h1>Заголовок: {{ title }}</h1>
@@ -25,9 +36,9 @@
         <p>Возраст: {{ author.age }}</p>
         <h2>Знакомство с Тегом if</h2>
         {% if is_published %}
-            <p>Карточка поста статус: {{ is_published }}</p>
+            <p class="green_text bold_text">Карточка поста статус: {{ is_published }}</p>
         {% else %}
-            <p>Пост не опубликован статус: {{ is_published }}</p>
+            <p class="grey_text">Пост не опубликован статус: {{ is_published }}</p>
         {% endif %}
     </body>
 </html>
