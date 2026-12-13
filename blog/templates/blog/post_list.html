@@ -1,35 +1,51 @@
+<!-- blog/templates/blog/post_list.html -->
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{{ title }}</title>
+        <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
     </head>
     <body>
-        <h1>{{ title }}</h1>
-        {% comment %} 
-        forloop - служебный объект дает инфомрацию про цикл
-        {{ forloop.counter }} - номер итерации цикла
-        {{ forloop.counter0 }} - номер итерации цикла с нуля
-        {{ forloop.revcounter }} - обратный счетчик
-        {{ forloop.revcounter0 }} - обратный счетчик с нуля
-        {{ forloop.first }} - True если первая итерация
-        {{ forloop.last }} - True если последняя итерация
-        {% endcomment %}
-        {% for post in posts %}
-            {% if forloop.first %}
-                <hr>
-            {% endif %}
-            <article>
-                <h3>{{ forloop.counter }}. {{ post.title }}</h3>
-                <p>{{ post.description }}</p>
-            </article>
-            {% if forloop.last %}
-                <hr>
-            {% endif %}
-            {% comment %} Что мы покажем, если posts будет пустым! {% endcomment %}
-        {% empty %}
-            <p>Нет постов для отображения.</p>
-        {% endfor %}
+        <main class="container">
+            <nav class="nav">
+                <div class="nav__links">
+                    <a href="{% url 'home' %}">Главная</a>
+                    <a href="{% url 'post_list' %}">Публикации</a>
+                </div>
+                <span>Публикаций в ленте: {{ posts|length }}</span>
+            </nav>
+
+            <h1>{{ title }}</h1>
+
+            <ul class="categories">
+                {% for category in categories %}
+                    <li>{{ category.name }}</li>
+                {% endfor %}
+            </ul>
+
+            <section id="results" class="post-list">
+                {% for post in posts %}
+                    <article class="post-card {% if post.rating == 3 %}post-card--featured{% endif %}">
+                        {% if post.image %}
+                            <img src="{% static 'blog/images/'|add:post.image %}" alt="{{ post.title }}">
+                        {% else %}
+                            <div class="post-card__placeholder">Без обложки</div>
+                        {% endif %}
+
+                        <p class="muted">#{{ forloop.counter }} · {{ post.category.name }}</p>
+                        <h2>{{ post.title }}</h2>
+                        <p>{{ post.description }}</p>
+                        <p class="muted">
+                            Автор: {{ post.author }} · Просмотры: {{ post.views }} · Рейтинг: {{ post.rating }}/3
+                        </p>
+                    </article>
+                {% empty %}
+                    <div class="empty-state">Нет постов для отображения.</div>
+                {% endfor %}
+            </section>
+        </main>
     </body>
 </html>

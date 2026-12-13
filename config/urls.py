@@ -4,6 +4,6 @@ from blog import views
 
 urlpatterns = [
     path("admin/", admin.site.urls), 
-    path("", views.hello),
-    path("posts/", views.post_list),
+    path("", views.hello, name="home"),
+    path("posts/", views.post_list, name="post_list"),
                ]
