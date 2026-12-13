@@ -41,7 +41,7 @@
 
 | файл | эл. | стрелок | размер, px | источник | о чём |
 | --- | ---: | ---: | --- | --- | --- |
-| `01_template_for.excalidraw` | 151 | 4 | 2112 × 1370 | из 621 (`lesson_48_01_template_for.excalidraw`) | Цикл for: из списка — строки страницы |
+| `01_template_for.excalidraw` | 173 | 4 | 2112 × 1370 | из 621 (`lesson_48_01_template_for.excalidraw`) | Цикл for: из списка — строки страницы |
 | `02_static.excalidraw` | 66 | 3 | 2368 × 990 | из 621 (`lesson_48_02_static.excalidraw`) | Как CSS попадает на страницу |
 | `03_url_tag.excalidraw` | 64 | 2 | 1536 × 571 | из 621 (`lesson_48_03_url_tag.excalidraw`) | Тег url: ссылка по имени маршрута |
 
