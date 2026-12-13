@@ -1,4 +1,9 @@
 {
   "lesson_50/01_request_mtv.excalidraw": "lesson_47_01_request_mtv.excalidraw",
-  "lesson_50/03_template_context.excalidraw": "lesson_47_02_template_context.excalidraw"
+  "lesson_50/03_template_context.excalidraw": "lesson_47_02_template_context.excalidraw",
+  "lesson_51/01_context_types.excalidraw": "lesson_47_02_template_context.excalidraw",
+  "lesson_51/02_template_if.excalidraw": "lesson_47_03_template_if.excalidraw",
+  "lesson_52/01_template_for.excalidraw": "lesson_48_01_template_for.excalidraw",
+  "lesson_52/02_static.excalidraw": "lesson_48_02_static.excalidraw",
+  "lesson_52/03_url_tag.excalidraw": "lesson_48_03_url_tag.excalidraw"
 }

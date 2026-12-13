@@ -2,7 +2,7 @@
 type: moc
 status: active
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-13
 tags: [изображения, 622]
 summary: |
   Карта изображений проекта: какой файл в какой заметке и разделе используется,
@@ -25,10 +25,18 @@ summary: |
 | `50_django_plugin.webp` | 50 | [50_django_plugin](../lesson_50/50_django_plugin.md) | 🛠️ Что даёт расширение | карточка расширения Django в магазине VS Code |
 | `50_djlint_not_installed.webp` | 50 | [50_django_plugin](../lesson_50/50_django_plugin.md) | ⚠️ Ошибка -4058 | ошибка форматтера: `djlint` не установлен |
 | `50_first_template.webp` | 50 | [50_first_template](../lesson_50/50_first_template.md) | 🖼️ Разбор схемы | схема пути `message` из `views.py` в шаблон |
+| `51_git_clone_command.webp` | 51 | [51_clone_project](../lesson_51/51_clone_project.md) | 🛠️ Клонирование через палитру команд | палитра команд VS Code: поиск «клон» и команда `Git: Клонировать` |
+| `51_context_types_output.webp` | 51 | [51_context_data_types](../lesson_51/51_context_data_types.md) | 📚 Базовые типы и коллекции | готовая страница: базовые типы, теги списком и через `join`, поля и метод `Post` |
+| `51_dict_keys_output.webp` | 51 | [51_context_data_types](../lesson_51/51_context_data_types.md) | 📚 Правило точки | словарь `author` целиком, ключ `author.name` и пустой `author.age` |
+| `51_diagram_context_types.webp` | 51 | [51_context_data_types](../lesson_51/51_context_data_types.md) | 📚 Вступление | схема: маршрут → view → `render` → шаблон → готовый HTML |
+| `51_diagram_dot_rule.webp` | 51 | [51_context_data_types](../lesson_51/51_context_data_types.md) | 📚 Правило точки | схема: `context` → выражения с точкой → текст страницы + метод и тихая пустота |
+| `51_diagram_dtl_traps.webp` | 51 | [51_context_data_types](../lesson_51/51_context_data_types.md) | ⚠️ Три ловушки | схема: скобки, аргументы у метода и тихий метод с ответами Django |
+| `51_diagram_template_if.webp` | 51 | [51_variables_and_tags](../lesson_51/51_variables_and_tags.md) | 🧪 Тег if | схема: выбор ветки по `is_published` и класса по рейтингу |
+| `51_diagram_grade_chain.webp` | 51 | [51_variables_and_tags](../lesson_51/51_variables_and_tags.md) | 🧪 Цепочка elif | схема: четыре ступени проверок `mark` с «да»/«нет» и подсветкой нашего случая |
 
 ## 🖍️ Аннотированные скриншоты
 
-Из восьми картинок авторская разметка есть только на `50_first_template.webp`: четыре рамки-подсветки и две стрелки. Разбор каждого маркера — в заметке [50_first_template](../lesson_50/50_first_template.md), раздел «Аннотации на схеме»: если маркер добавлен на скриншот, он обязан быть расшифрован рядом с картинкой.
+Из шестнадцати картинок авторская разметка есть только на `50_first_template.webp`: четыре рамки-подсветки и две стрелки. Разбор каждого маркера — в заметке [50_first_template](../lesson_50/50_first_template.md), раздел «Аннотации на схеме»: если маркер добавлен на скриншот, он обязан быть расшифрован рядом с картинкой. Скриншоты занятия 51 — обычные, без авторской разметки.
 
 ## 📏 Правило имён
 
