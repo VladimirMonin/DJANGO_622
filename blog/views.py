@@ -2,7 +2,7 @@ from django import views
 from django.shortcuts import render
 from django.http import HttpResponse
 from dataclasses import dataclass
-
+from .data import CATEGORIES, POSTS
 
 @dataclass
 class Post:
@@ -51,3 +51,15 @@ def hello(request):
         "grade": GRADE,
     }
     return render(request, "blog/index.html", context)
+
+def post_list(request):
+    # Фильтрация постов идет в Пайтон коде (бизнес логика остается в Python а не уходит в шаблон)
+    published_posts = [post for post in POSTS if post["is_published"]]
+
+    context = {
+        "title": "Лента публикаций",
+        "categories": CATEGORIES,
+        "posts": published_posts,
+    }
+
+    return render(request, "blog/post_list.html", context)
