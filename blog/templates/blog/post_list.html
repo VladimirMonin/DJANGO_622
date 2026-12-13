@@ -7,13 +7,29 @@
     </head>
     <body>
         <h1>{{ title }}</h1>
+        {% comment %} 
+        forloop - служебный объект дает инфомрацию про цикл
+        {{ forloop.counter }} - номер итерации цикла
+        {{ forloop.counter0 }} - номер итерации цикла с нуля
+        {{ forloop.revcounter }} - обратный счетчик
+        {{ forloop.revcounter0 }} - обратный счетчик с нуля
+        {{ forloop.first }} - True если первая итерация
+        {{ forloop.last }} - True если последняя итерация
+        {% endcomment %}
         {% for post in posts %}
-        <article>
-            <h3>{{ post.title }}</h3>
-            <p>{{ post.description }}</p>
-        </article>
-        <hr>
+            {% if forloop.first %}
+                <hr>
+            {% endif %}
+            <article>
+                <h3>{{ forloop.counter }}. {{ post.title }}</h3>
+                <p>{{ post.description }}</p>
+            </article>
+            {% if forloop.last %}
+                <hr>
+            {% endif %}
+            {% comment %} Что мы покажем, если posts будет пустым! {% endcomment %}
+        {% empty %}
+            <p>Нет постов для отображения.</p>
         {% endfor %}
-
     </body>
 </html>
