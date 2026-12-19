@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            {% comment %} Блок для заголовка вкладки. По дефолту есть текст. {% endcomment %}
+            {% block title %}
+                Блог Рика и Морти
+            {% endblock title %}
+        </title>
+        <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
+        {% comment %} Блок для дополнительных тегов в head в наследниках {% endcomment %}
+        {% block extra_head %}
+        {% endblock extra_head %}
+    </head>
+    <body>
+        <main class="container">
+            <nav class="nav">
+                <div class="nav__links">
+                    <a href="{% url 'home' %}">Главная</a>
+                    <a href="{% url 'post_list' %}">Публикации</a>
+                </div>
+                {% comment %} Блог для расширения навигации в наследниках {% endcomment %}
+                {% block nav_extra %}
+                {% endblock nav_extra %}
+            </nav>
+            {% comment %} Блок для основного контента в наследниках {% endcomment %}
+            {% block content %}
+            {% endblock content %}
+        </main>
+    </body>
+</html>

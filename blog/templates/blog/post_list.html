@@ -1,35 +1,22 @@
-<!-- blog/templates/blog/post_list.html -->
-{% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{{ title }}</title>
-        <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
-    </head>
-    <body>
-        <main class="container">
-            <nav class="nav">
-                <div class="nav__links">
-                    <a href="{% url 'home' %}">Главная</a>
-                    <a href="{% url 'post_list' %}">Публикации</a>
-                </div>
-                <span>Публикаций в ленте: {{ posts|length }}</span>
-            </nav>
-            <h1>{{ title }}</h1>
-            <ul class="categories">
-                {% for category in categories %}
-                    <li>{{ category.name }}</li>
-                {% endfor %}
-            </ul>
-            <section id="results" class="post-list">
-                {% for post in posts %}
-                    {% include "blog/includes/post_card.html" with post=post %}
-                {% empty %}
-                    <div class="empty-state">Нет постов для отображения.</div>
-                {% endfor %}
-            </section>
-        </main>
-    </body>
-</html>
+{% extends "blog/base.html" %}
+{% block title %}
+    Чебуречная — {{ block.super }}
+{% endblock %}
+{% block nav_extra %}
+    <span>Публикаций в ленте: {{ posts|length }}</span>
+{% endblock nav_extra %}
+{% block content %}
+    <h1>{{ title }}</h1>
+    <ul class="categories">
+        {% for category in categories %}
+            <li>{{ category.name }}</li>
+        {% endfor %}
+    </ul>
+    <section id="results" class="post-list">
+        {% for post in posts %}
+            {% include "blog/includes/post_card.html" with post=post %}
+        {% empty %}
+            <div class="empty-state">Нет постов для отображения.</div>
+        {% endfor %}
+    </section>
+{% endblock content %}
