@@ -2,7 +2,7 @@
 type: moc
 status: active
 created: 2026-12-06
-updated: 2026-12-13
+updated: 2026-12-19
 tags: [изображения, 622]
 summary: |
   Карта изображений проекта: какой файл в какой заметке и разделе используется,
@@ -37,10 +37,17 @@ summary: |
 | `52_diagram_static.svg` | 52 | [52_static_files](../lesson_52/52_static_files.md) | 📚 Подключаем CSS | схема: тег `static` → готовый HTML → запрос CSS → проверка в Network |
 | `52_devtools_network_static.webp` | 52 | [52_static_files](../lesson_52/52_static_files.md) | 🧪 Проверка в DevTools → Network | вкладка «Сеть»: CSS и обложки загружаются со статусами `200` |
 | `52_diagram_url_tag.svg` | 52 | [52_post_list_template](../lesson_52/52_post_list_template.md) | 📚 Именованные маршруты и тег `{% url %}` | схема: `name=` в `urls.py` → тег `url` → адрес в HTML |
+| `53_diagram_base_blocks.svg` | 53 | [53_base_template_extends](../lesson_53/53_base_template_extends.md) | 🎯 Зачем нужен общий каркас | схема: `base.html` и четыре блока `title`, `extra_head`, `nav_extra`, `content` |
+| `53_diagram_extends_override.svg` | 53 | [53_base_template_extends](../lesson_53/53_base_template_extends.md) | 📚 `extends`: подключаем родителя первой строкой | схема: `base.html` с блоками по умолчанию → `post_list.html` со своими блоками → готовая страница `/posts/`, где блоки ребёнка заменили блоки родителя |
+| `53_diagram_block_super.svg` | 53 | [53_base_template_extends](../lesson_53/53_base_template_extends.md) | 🧪 `block.super`: добавить, а не заменить | схема: текст `title` из `base.html` + `block.super` в `post_list.html` → готовый заголовок |
+| `53_diagram_include_card.svg` | 53 | [53_include_post_card](../lesson_53/53_include_post_card.md) | 📚 Тег `include`: вставить кусок шаблона в это место | схема: `post_list.html` вызывает `include`, `post_card.html` описывает одну карточку, на `/posts/` — карточка на каждый пост цикла |
+| `53_diagram_include_with.svg` | 53 | [53_include_post_card](../lesson_53/53_include_post_card.md) | 🧪 `with post=post`: что получает карточка | схема: учебный пример `with post_data=post` — снаружи переменная `post` из цикла, внутри карточки она называется `post_data` |
+| `53_diagram_dynamic_url.svg` | 53 | [53_dynamic_urls_converters](../lesson_53/53_dynamic_urls_converters.md) | 🎯 Из чего собирается адрес поста | схема: ссылка «Читать пост →» → `{% url %}` → `name="post_detail"` → конвертер `slug` → `post_detail(request, post_slug)`; нижняя плашка — именованный аргумент и `TypeError` при несовпадении имени |
+| `53_diagram_route_converters.svg` | 53 | [53_dynamic_urls_converters](../lesson_53/53_dynamic_urls_converters.md) | 🧪 Пять встроенных конвертеров | таблица: `int`, `str`, `slug`, `uuid`, `path` — примеры, что принимают и что отвергают |
 
 ## 🖍️ Аннотированные скриншоты
 
-Из двадцати картинок авторская разметка есть только на `50_first_template.webp`: четыре рамки-подсветки и две стрелки. Разбор каждого маркера — в заметке [50_first_template](../lesson_50/50_first_template.md), раздел «Аннотации на схеме»: если маркер добавлен на скриншот, он обязан быть расшифрован рядом с картинкой. Скриншоты занятий 51 и 52 — обычные, без авторской разметки.
+Из двадцати семи картинок авторская разметка есть только на `50_first_template.webp`: четыре рамки-подсветки и две стрелки. Разбор каждого маркера — в заметке [50_first_template](../lesson_50/50_first_template.md), раздел «Аннотации на схеме»: если маркер добавлен на скриншот, он обязан быть расшифрован рядом с картинкой. Скриншоты и диаграммы занятий 51–53 — обычные, без авторской разметки.
 
 ## 📏 Правило имён
 
