@@ -1,0 +1,39 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} — {{ block.super }}{% endblock title %}
+{% block content %}
+    <article class="post-detail">
+        <p>
+            {% comment %}
+            Ссылка. Ведет на маршрут с псевдонимом post_list. Важно не хардкодить,
+            ибо маршруты меняются а псевдонимы вечны.
+            {% endcomment %}
+            <a href="{% url 'post_list' %}">Ко всем публикациям</a>
+        </p>
+        {% if post.image %}
+            {% comment %} Фильтр ADD добавляет
+            путь к картинке добывая его из данных о посте формируя маршрут
+            вроде blog/images/cheburek.jpg
+            {% endcomment %}
+            <img src="{% static 'blog/images/'|add:post.image %}"
+                 alt="{{ post.title }}">
+        {% else %}
+            <div class="post-card__placeholder">Без обложки</div>
+        {% endif %}
+        <p class="muted">
+            {% comment %} 
+            Фильтр default позволяет подставить дефолтное значение если переменная пуста.
+            {% endcomment %}
+            Автор: {{ post.author|default:"Без автора" }} · {{ post.category.name }} ·
+            Просмотры: {{ post.views }} · Рейтинг: {{ post.rating }}/3
+        </p>
+        {% comment %} 
+        Фильтр linebreaks преобразует переносы строк в тег <br> и оборачивает текст в <p>
+        {% endcomment %}
+        <div>{{ post.text|linebreaks }}</div>
+        {% if post.hash_tags %}
+            {% comment %} Фильтр join объединяет элементы списка через запятую. {% endcomment %}
+            <p class="muted">Теги: {{ post.hash_tags|join:", " }}</p>
+        {% endif %}
+    </article>
+{% endblock content %}

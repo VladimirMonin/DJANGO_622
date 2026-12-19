@@ -4,6 +4,7 @@ from django.http import HttpResponse
 from dataclasses import dataclass
 from .data import CATEGORIES, POSTS
 
+
 @dataclass
 class Post:
     title: str
@@ -52,6 +53,7 @@ def hello(request):
     }
     return render(request, "blog/index.html", context)
 
+
 def post_list(request):
     # Фильтрация постов идет в Пайтон коде (бизнес логика остается в Python а не уходит в шаблон)
     published_posts = [post for post in POSTS if post["is_published"]]
@@ -63,3 +65,18 @@ def post_list(request):
     }
 
     return render(request, "blog/post_list.html", context)
+
+
+from django.http import Http404
+
+
+def post_detail(request, post_slug):
+    # Мы создаем генераторное выражение и перебираем его пока не найдем первый пост
+    # Который подходит по условию. Если нет, отдаем None
+    post = next(
+        (p for p in POSTS if p["is_published"] and p["slug"] == post_slug),
+        None,
+    )
+    if post is None:
+        raise Http404("Публикация не найдена")
+    return render(request, "blog/post_detail.html", {"post": post})
