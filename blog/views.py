@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from dataclasses import dataclass
 from .data import CATEGORIES, POSTS
-
+from django.core.paginator import Paginator
 
 @dataclass
 class Post:
@@ -84,9 +84,14 @@ def post_list(request):
             or q_lower in post["description"].lower()
         ]
 
+    paginator = Paginator(filtered_posts, 5)
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
+
     context = {
         "title": "Лента публикаций",
         "categories": CATEGORIES,
+        "page_obj": page_obj,
         "posts": filtered_posts,
         "q": q,
         "cat": cat,
