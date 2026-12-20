@@ -2,7 +2,7 @@
 type: moc
 status: active
 created: 2026-12-06
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [изображения, 622]
 summary: |
   Карта изображений проекта: какой файл в какой заметке и разделе используется,
@@ -44,10 +44,29 @@ summary: |
 | `53_diagram_include_with.svg` | 53 | [53_include_post_card](../lesson_53/53_include_post_card.md) | 🧪 `with post=post`: что получает карточка | схема: учебный пример `with post_data=post` — снаружи переменная `post` из цикла, внутри карточки она называется `post_data` |
 | `53_diagram_dynamic_url.svg` | 53 | [53_dynamic_urls_converters](../lesson_53/53_dynamic_urls_converters.md) | 🎯 Из чего собирается адрес поста | схема: ссылка «Читать пост →» → `{% url %}` → `name="post_detail"` → конвертер `slug` → `post_detail(request, post_slug)`; нижняя плашка — именованный аргумент и `TypeError` при несовпадении имени |
 | `53_diagram_route_converters.svg` | 53 | [53_dynamic_urls_converters](../lesson_53/53_dynamic_urls_converters.md) | 🧪 Пять встроенных конвертеров | таблица: `int`, `str`, `slug`, `uuid`, `path` — примеры, что принимают и что отвергают |
+| `54_infographic_get_request_anatomy.webp` | 54 | [54_request_get_search_filters](../lesson_54/54_request_get_search_filters.md) | 🎯 Зачем фильтрам адресная строка | инфографика «Анатомия GET-запроса и Query String»: адрес `yandex.kz/search/?text=котятки&lr=10306` — схема, хост, путь, параметры; поле формы с `name="text"` и `request.GET.get("text", "").strip()` |
+| `54_infographic_request_get.webp` | 54 | [54_request_get_search_filters](../lesson_54/54_request_get_search_filters.md) | 📚 `request.GET`: словарь параметров адреса | инфографика «Что внутри request.GET: с параметрами и без»: на `/posts/` словарь пустой, на `/posts/?q=kitty` — ключ `q` со списком `['kitty']`; `.get()` против квадратных скобок |
+| `54_infographic_get_form_path.webp` | 54 | [54_request_get_search_filters](../lesson_54/54_request_get_search_filters.md) | 🧪 Возвращаем значения в форму | инфографика «Полный путь GET-формы в Django»: шаблон → адрес `/posts/?q=плюмбус&cat=science` → разбор `request.GET` во `views.py` → возврат `q` и `cat` в форму |
+| `54_devtools_network_q_kitty.webp` | 54 | [54_request_get_search_filters](../lesson_54/54_request_get_search_filters.md) | 🛠️ Проверка в DevTools | Chrome DevTools → вкладка «Сеть»: запрос `GET /posts/?q=kitty`, в заголовках параметр `q=kitty` |
+| `54_infographic_paginator_views.webp` | 54 | [54_pagination](../lesson_54/54_pagination.md) | 📚 `Paginator` во `views.py` | инфографика «Как работает Paginator в Django (views.py)»: `filtered_posts` на 18 постов → `Paginator(filtered_posts, 5)` → 4 страницы → `get_page(page_number)` → `page_obj` в контекст |
+| `54_infographic_page_obj_template.webp` | 54 | [54_pagination](../lesson_54/54_pagination.md) | 🧪 `page_obj` в шаблоне | инфографика «Анатомия page_obj в шаблоне (post_list.html)»: цикл `for` по `page_obj`, свойства `number`, `paginator.num_pages`, `has_other_pages`, `has_previous`, `has_next` на примере страницы 2 из 4 |
+| `54_pagination_controls.webp` | 54 | [54_pagination](../lesson_54/54_pagination.md) | 🧪 Панель перелистывания и её стили | готовая панель пагинации: «← Назад», «Страница 2 из 4», «Вперёд →»; в строке состояния ссылка `/posts/?q=&cat=&page=3` |
+| `54_infographic_querystring_tag.webp` | 54 | [54_querystring_page_links](../lesson_54/54_querystring_page_links.md) | 🎯 Проблема: ссылка `?page=2` стирает фильтры | инфографика «Как работает тег {% querystring %} в Django»: обычная ссылка `?page=2` теряет `q` и `cat`, тег сохраняет их и добавляет/заменяет `page` |
+| `54_infographic_views_and_template_cycle.webp` | 54 | [54_querystring_page_links](../lesson_54/54_querystring_page_links.md) | 🧪 Полный круг: от клика до новой страницы | инфографика «Как работают вместе views.py и post_list.html»: клик «Вперёд» → GET с `q`, `cat`, `page` → фильтрация и `Paginator` → контекст → шаблон |
+| `54_infographic_debugger_vscode.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 🎯 Зачем отладчик, если есть `print` | инфографика «Как запустить отладчик Django в VS Code»: точка останова, выбор Python Debugger: Django, адрес в браузере, панель переменных; клавиши Breakpoint / F10 / F5 |
+| `54_debugger_panel_launch_json.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 🛠️ Панель «Запуск и отладка» и подсказка про `launch.json` | VS Code: панель «Запуск и отладка», подсказка создать `launch.json`, красная точка останова на строке 66 в `blog/views.py` |
+| `54_debugger_select_debugger.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 🛠️ Выбор отладчика: Python Debugger | VS Code: список «Выберите отладчик» — Microsoft Edge Tools, Python Debugger, Веб-приложение, Chrome, Edge, Docker: Build, Node.js, PowerShell |
+| `54_debugger_select_config.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 🛠️ Конфигурация «Python Debugger: Django DJANGO_622» | VS Code: список «Выберите конфигурацию запуска» с пунктом `Python Debugger: Django DJANGO_622` |
+| `54_posts_url_bar.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 🧪 Первый заход: адрес `/posts/` | Chrome: вкладка Document, адресная строка `http://127.0.0.1:8000/posts` без параметров |
+| `54_debugger_locals_empty_q.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 🧪 Панель Locals: `q = None`, `cat = None` | отладчик на `post_list`: Locals `request GET '/posts/'`, `q = None`, `cat = None`; в Watch ошибка `request.GET["q"]` |
+| `54_debugger_locals_q_kitty.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 🧪 Второй заход: адрес `/posts/?q=kitty` | отладчик: Locals `q = 'kitty'`, `cat = None`, `request GET '/posts/?q=kitty'` |
+| `54_debugger_request_get_querydict.webp` | 54 | [54_debugger_vscode](../lesson_54/54_debugger_vscode.md) | 📚 `QueryDict`: почему значение лежит списком | панель отладчика: раскрыт `request`, `GET = QueryDict {'q': ['kitty']}`, `'q' = 'kitty'`, `len() = 1`, `_mutable = False` |
+| `54_template_composition_annotated.webp` | 54 | [54_template_composition_repeat](../lesson_54/54_template_composition_repeat.md) | 🖼️ Карта композиции: четыре файла и три стрелки | аннотированный скриншот: `base.html`, `post_detail.html`, `post_list.html`, `includes/post_card.html`; подписи base, detail/BASE, list/BASE+card, card/include и стрелки extends/block/include |
+| `54_infographic_template_composition.webp` | 54 | [54_template_composition_repeat](../lesson_54/54_template_composition_repeat.md) | 🖼️ Инфографика: те же связи, но схемой | инфографика «Композиция шаблонов Django»: extends из detail и list к `base.html`, заполнение слота `block content`, include карточки × N |
 
 ## 🖍️ Аннотированные скриншоты
 
-Из двадцати семи картинок авторская разметка есть только на `50_first_template.webp`: четыре рамки-подсветки и две стрелки. Разбор каждого маркера — в заметке [50_first_template](../lesson_50/50_first_template.md), раздел «Аннотации на схеме»: если маркер добавлен на скриншот, он обязан быть расшифрован рядом с картинкой. Скриншоты и диаграммы занятий 51–53 — обычные, без авторской разметки.
+Из сорока шести картинок авторская разметка есть на двух: `50_first_template.webp` — четыре рамки-подсветки и две стрелки (разбор — в заметке [50_first_template](../lesson_50/50_first_template.md), раздел «Аннотации на схеме»), и `54_template_composition_annotated.webp` — четыре подписи-блока (`base`, `detail / BASE`, `list / BASE + card`, `card / include`) и стрелки extends/block/include (разбор — в заметке [54_template_composition_repeat](../lesson_54/54_template_composition_repeat.md), раздел «Аннотации на скриншоте»). Если маркер добавлен на скриншот, он обязан быть расшифрован рядом с картинкой. Остальные скриншоты и диаграммы занятий 51–54 — обычные, без авторской разметки.
 
 ## 📏 Правило имён
 
