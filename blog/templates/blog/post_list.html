@@ -1,12 +1,36 @@
 {% extends "blog/base.html" %}
 {% block title %}
-    Чебуречная — {{ block.super }}
+    Список публикаций — {{ block.super }}
 {% endblock %}
 {% block nav_extra %}
-    <span>Публикаций в ленте: {{ posts|length }}</span>
+    <span>Публикаций в ленте: {{ total_count }}</span>
 {% endblock nav_extra %}
 {% block content %}
     <h1>{{ title }}</h1>
+    <form method="get" action="{% url 'post_list' %}" class="search-form">
+        <input type="search"
+               name="q"
+               value="{{ q }}"
+               placeholder="Поиск публикаций...">
+        <button type="submit" class="button">Найти</button>
+        <a href="{% url 'post_list' %}">Сбросить</a>
+        <fieldset class="search-cats">
+            <legend>Категории</legend>
+            <label>
+                <input type="radio" name="cat" value="" {% if not cat %}checked{% endif %}>
+                Все категории
+            </label>
+            {% for category in categories %}
+                <label>
+                    <input type="radio"
+                           name="cat"
+                           value="{{ category.slug }}"
+                           {% if cat == category.slug %}checked{% endif %}>
+                    {{ category.name }}
+                </label>
+            {% endfor %}
+        </fieldset>
+    </form>
     <ul class="categories">
         {% for category in categories %}
             <li>{{ category.name }}</li>

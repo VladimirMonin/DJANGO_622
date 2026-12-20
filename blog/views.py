@@ -55,15 +55,43 @@ def hello(request):
 
 
 def post_list(request):
-    # Фильтрация постов идет в Пайтон коде (бизнес логика остается в Python а не уходит в шаблон)
-    published_posts = [post for post in POSTS if post["is_published"]]
+
+    # 1. Добываем данные из GET параметров запроса
+
+    # Обращаюсь к служебному объекту request
+    # Заглядываю в поле GET
+    # Метод get() даст мне данные по ключу если они есть или None
+    # Они могут попасть туда если в запросе будут параметры
+    # posts/?q=kitty&cat=sweet
+    q = request.GET.get("q", "").strip()
+    cat = request.GET.get("cat", "").strip()
+
+    filtered_posts = [post for post in POSTS if post["is_published"]]
+
+    # 2. Фильтр по категории (slug)
+    if cat:
+        filtered_posts = [
+            post for post in filtered_posts if post["category"]["slug"] == cat
+        ]
+
+    # 3. Поиск по заголовку и описанию (без учёта регистра)
+    if q:
+        q_lower = q.lower()
+        filtered_posts = [
+            post
+            for post in filtered_posts
+            if q_lower in post["title"].lower()
+            or q_lower in post["description"].lower()
+        ]
 
     context = {
         "title": "Лента публикаций",
         "categories": CATEGORIES,
-        "posts": published_posts,
+        "posts": filtered_posts,
+        "q": q,
+        "cat": cat,
+        "total_count": len(filtered_posts),
     }
-
     return render(request, "blog/post_list.html", context)
 
 
