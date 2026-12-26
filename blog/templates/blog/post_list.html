@@ -1,29 +1,31 @@
 {% extends "blog/base.html" %}
-
 {% block title %}
     {{ title }} — {{ block.super }}
 {% endblock title %}
-
 {% block nav_extra %}
     <span>Публикаций в ленте: {{ total_count }}</span>
 {% endblock nav_extra %}
-
 {% block content %}
     <h1>{{ title }}</h1>
+    <form class="search-form" 
+    method="get" 
+    action="{% url 'post_list' %}"
+    hx-get="{% url 'post_list' %}"
+    hx-target="#results"
+    hx-swap="outerHTML"
+    hx-push-url="true"
+    hx-indicator="#results"
+    hx-trigger="submit change from:input[type='radio'], input changed delay:350ms from:input[type='search']"
 
-    <form class="search-form" method="get" action="{% url 'post_list' %}">
-        <input
-            type="search"
-            name="q"
-            value="{{ q }}"
-            placeholder="Поиск публикаций..."
-        >
+    >
+        <input type="search"
+               name="q"
+               value="{{ q }}"
+               placeholder="Поиск публикаций...">
         <button type="submit" class="button">Найти</button>
-
         {% if q or cat %}
             <a href="{% url 'post_list' %}">Сбросить</a>
         {% endif %}
-
         <fieldset class="search-cats">
             <label>
                 <input type="radio" name="cat" value="" {% if not cat %}checked{% endif %}>
@@ -31,39 +33,33 @@
             </label>
             {% for category in categories %}
                 <label>
-                    <input
-                        type="radio"
-                        name="cat"
-                        value="{{ category.slug }}"
-                        {% if cat == category.slug %}checked{% endif %}
-                    >
+                    <input type="radio"
+                           name="cat"
+                           value="{{ category.slug }}"
+                           {% if cat == category.slug %}checked{% endif %}>
                     {{ category.name }}
                 </label>
             {% endfor %}
         </fieldset>
     </form>
-
-    <section id="results" class="post-list">
-        {% for post in page_obj %}
-            {% include "blog/includes/post_card.html" with post=post %}
-        {% empty %}
-            <div class="empty-state">Нет постов для отображения.</div>
-        {% endfor %}
-
-        {% if page_obj.has_other_pages %}
-            <nav class="pagination" aria-label="Пагинация">
-                {% if page_obj.has_previous %}
-                    <a class="pagination__link" href="{% querystring page=page_obj.previous_page_number %}">
-                        ← Назад
-                    </a>
-                {% endif %}
-
-                <span class="pagination__current">
-                    Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
-                </span>
-
-                {% if page_obj.has_next %}
-                {% comment %} 
+    {% partialdef results inline %}
+        <section id="results" class="post-list">
+            {% for post in page_obj %}
+                {% include "blog/includes/post_card.html" with post=post %}
+            {% empty %}
+                <div class="empty-state">Нет постов для отображения.</div>
+            {% endfor %}
+            {% if page_obj.has_other_pages %}
+                <nav class="pagination" aria-label="Пагинация">
+                    {% if page_obj.has_previous %}
+                        <a class="pagination__link"
+                           href="{% querystring page=page_obj.previous_page_number %}">← Назад</a>
+                    {% endif %}
+                    <span class="pagination__current">
+                        Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+                    </span>
+                    {% if page_obj.has_next %}
+                        {% comment %} 
                 http://127.0.0.1:8000/posts/?q=на&cat=
                 Выходит что этот ТЕГ шаблона querystring не сохраняет параметры поиска и фильтрации, а только добавляет/заменяет параметр page.
 
@@ -72,12 +68,12 @@
                 Добавит ЭТО
                 &page=2
                 
-                {% endcomment %}
-                    <a class="pagination__link" href="{% querystring page=page_obj.next_page_number %}">
-                        Вперёд →
-                    </a>
-                {% endif %}
-            </nav>
-        {% endif %}
-    </section>
+                        {% endcomment %}
+                        <a class="pagination__link"
+                           href="{% querystring page=page_obj.next_page_number %}">Вперёд →</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </section>
+    {% endpartialdef %}
 {% endblock content %}

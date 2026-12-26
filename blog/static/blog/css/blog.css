@@ -22,7 +22,8 @@
   --danger-soft: #fdecea;
   --warn: #b7791f;
   --warn-soft: #fef6e4;
-  --shadow-sm: 0 1px 2px rgba(20, 38, 52, 0.05), 0 4px 12px rgba(20, 38, 52, 0.04);
+  --shadow-sm:
+    0 1px 2px rgba(20, 38, 52, 0.05), 0 4px 12px rgba(20, 38, 52, 0.04);
   --shadow-md: 0 6px 20px rgba(20, 38, 52, 0.08);
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -37,7 +38,12 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font:
+    16px/1.6 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
 }
@@ -254,7 +260,10 @@ h2 {
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 
 .search-form input[type="search"]:focus,
@@ -294,7 +303,10 @@ h2 {
   background: var(--bg);
   font-size: 0.9rem;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
 }
 
 .search-cats label:hover {
@@ -346,7 +358,10 @@ h2 {
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .button:hover {
@@ -426,7 +441,9 @@ h2 {
 }
 
 #results {
-  transition: filter 0.2s ease, opacity 0.2s ease;
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
 }
 
 #results.htmx-request {
@@ -445,7 +462,12 @@ h2 {
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, filter 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .post-card:hover {
@@ -646,7 +668,10 @@ h2 {
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 
 .form-card textarea {
@@ -737,5 +762,51 @@ h2 {
   }
   .post-list {
     grid-template-columns: 1fr;
+  }
+}
+
+#results {
+  position: relative;
+}
+
+#results > * {
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+#results.htmx-request > * {
+  filter: blur(4px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+#results.htmx-request::after {
+  content: "Загружаем публикации...";
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--accent-hover);
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-md);
+  animation: htmx-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes htmx-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translateX(-50%) scale(0.98);
   }
 }

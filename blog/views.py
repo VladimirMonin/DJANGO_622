@@ -4,7 +4,7 @@ from django.http import HttpResponse
 from dataclasses import dataclass
 from .data import CATEGORIES, POSTS
 from django.core.paginator import Paginator
-
+    
 @dataclass
 class Post:
     title: str
@@ -97,7 +97,15 @@ def post_list(request):
         "cat": cat,
         "total_count": len(filtered_posts),
     }
-    return render(request, "blog/post_list.html", context)
+
+    template_name = ""
+
+    if request.htmx:
+        template_name = "blog/post_list.html#results"
+    else:
+        template_name = "blog/post_list.html"
+        
+    return render(request, template_name, context)
 
 
 from django.http import Http404
