@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # ПОСЛЕ служебных, ДО личных приложений
     "django_htmx",
+    "django_extensions",
     "blog",
 ]
 
